@@ -7,6 +7,7 @@ description = "The official Honeybadger error-tracking SDK for Rust"
 license = "MIT"
 repository = "https://github.com/honeybadger-io/honeybadger-rust"
 readme = "README.md"
+exclude = ["docs/", ".github/"]
 categories = ["development-tools::debugging", "web-programming"]
 keywords = ["honeybadger", "error", "monitoring", "exception"]
 
