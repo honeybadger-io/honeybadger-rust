@@ -32,7 +32,9 @@ ureq = { version = "3", default-features = false, features = ["rustls", "gzip"] 
 
 [dev-dependencies]
 env_logger = "0.11"
-mockito = "1"
+# Default features off to drop `parking_lot`: it turns on tokio's `parking_lot` feature,
+# which needs rustc 1.95 as of tokio 1.55 — above our `rust-version`.
+mockito = { version = "1", default-features = false, features = ["color"] }
 # `rt-multi-thread` is required by `#[tokio::test(flavor = "multi_thread")]`,
 # which the request-isolation test in src/client.rs uses — without it that
 # attribute fails to compile.
